@@ -1,0 +1,270 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050508;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e0e0e0;
+}
+
+#orb-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    display: block;
+}
+
+#status-text {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(14, 165, 233, 0.5);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 300;
+    z-index: 10;
+    transition: opacity 0.3s;
+}
+
+#jarvis-label {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(14, 165, 233, 0.2);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    z-index: 10;
+}
+
+#controls {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    gap: 8px;
+    z-index: 20;
+}
+
+#controls button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(14, 165, 233, 0.15);
+    border-radius: 8px;
+    background: rgba(14, 165, 233, 0.05);
+    color: rgba(14, 165, 233, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+#controls button:hover {
+    background: rgba(14, 165, 233, 0.1);
+    color: rgba(14, 165, 233, 0.7);
+    border-color: rgba(14, 165, 233, 0.3);
+}
+
+#controls button.muted {
+    color: rgba(239, 68, 68, 0.6);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+#menu-dropdown {
+    position: fixed;
+    top: 58px;
+    right: 16px;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(14, 165, 233, 0.1);
+    border-radius: 8px;
+    padding: 4px;
+    z-index: 25;
+    min-width: 160px;
+}
+
+#menu-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    color: rgba(14, 165, 233, 0.6);
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+#menu-dropdown button:hover {
+    background: rgba(14, 165, 233, 0.08);
+    color: rgba(14, 165, 233, 0.9);
+}
+
+#error-text {
+    position: fixed;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(239, 68, 68, 0.7);
+    font-size: 13px;
+    z-index: 30;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#error-text.visible {
+    opacity: 1;
+}
+
+#audio-unlock {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 8, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    cursor: pointer;
+}
+
+#audio-unlock h2 {
+    color: rgba(14, 165, 233, 0.6);
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+#audio-unlock p {
+    color: rgba(14, 165, 233, 0.3);
+    font-size: 12px;
+}
+
+.settings-panel {
+    position: fixed;
+    top: 0;
+    right: -440px;
+    width: 420px;
+    height: 100%;
+    background: rgba(10, 10, 15, 0.97);
+    backdrop-filter: blur(24px);
+    border-left: 1px solid rgba(14, 165, 233, 0.1);
+    z-index: 50;
+    transition: right 0.3s;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.settings-panel.open {
+    right: 0;
+}
+
+.settings-panel h2 {
+    color: rgba(14, 165, 233, 0.6);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.settings-panel .field {
+    margin-bottom: 16px;
+}
+
+.settings-panel label {
+    display: block;
+    color: rgba(14, 165, 233, 0.4);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.settings-panel input {
+    width: 100%;
+    padding: 10px 12px;
+    background: rgba(14, 165, 233, 0.05);
+    border: 1px solid rgba(14, 165, 233, 0.15);
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-size: 13px;
+    outline: none;
+}
+
+.settings-panel input:focus {
+    border-color: rgba(14, 165, 233, 0.4);
+}
+
+.settings-panel .btn {
+    padding: 8px 16px;
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    border-radius: 6px;
+    color: rgba(14, 165, 233, 0.7);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.settings-panel .btn:hover {
+    background: rgba(14, 165, 233, 0.2);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-dot.green {
+    background: #22c55e;
+    box-shadow: 0 0 6px #22c55e;
+}
+
+.status-dot.red {
+    background: #ef4444;
+    box-shadow: 0 0 6px #ef4444;
+}
+
+.status-dot.yellow {
+    background: #eab308;
+    box-shadow: 0 0 6px #eab308;
+}
+
+.toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: rgba(14, 165, 233, 0.7);
+    font-size: 12px;
+    z-index: 40;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.toast.visible {
+    opacity: 1;
+}
